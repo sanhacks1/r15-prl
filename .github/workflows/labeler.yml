@@ -1,0 +1,16 @@
+name: Label pull requests
+on:
+  pull_request_target:
+    types: [opened]
+permissions:
+  pull-requests: write
+  issues: write
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh pr edit "$N" --repo "$R" --add-label docs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.number }}
+          R: ${{ github.repository }}

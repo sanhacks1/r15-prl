@@ -1,0 +1,13 @@
+name: Label by hand
+on: workflow_dispatch
+permissions:
+  pull-requests: write
+  issues: write
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh pr edit 1 --repo "$R" --add-label docs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
